@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>365 Days of You — A First Anniversary Celebration</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/png" href="images/heart.jpg">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Sleek visual cues for the interactive audio tracklist */
+        .track-row { cursor: pointer; transition: background 0.2s, transform 0.1s; }
+        .track-row:active { transform: scale(0.99); }
+        .track-row.playing { background: rgba(212, 163, 115, 0.15) !important; border-left: 4px solid #d4a373; padding-left: 8px; }
+        .track-row.playing .track-name { color: #d4a373; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<nav class="apple-nav">
+    <div class="nav-container">
+        <span class="nav-logo">J&D</span>
+        <div class="nav-links">
+            <a href="#hero">Beginning</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#soundtrack">Soundtrack</a>
+            <a href="#verse">The Word</a>
+            <a href="#timer-section">Timeline</a>
+        </div>
+    </div>
+</nav>
+
+<section id="hero" class="hero-viewport">
+    <div class="hero-bg-image"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-sticky-content">
+        <p class="hero-eyebrow">June 21, 2025</p>
+        <h1 class="hero-title">One whole year.<br><span class="gradient-text">Beautifully designed by grace.</span></h1>
+        <p class="hero-subtext">Happy Anniversary, my love. This is a celebration of every laugh, every prayer, and every moment we've shared over the last 365 days.</p>
+        <div class="scroll-indicator">Scroll to explore</div>
+    </div>
+</section>
+
+<section id="gallery" class="gallery-section">
+    <div class="section-container">
+        <p class="section-eyebrow">Our Gallery Collection</p>
+        <h2 class="section-title">Captured Moments.</h2>
+
+        <div class="slideshow-window">
+            <div class="main-slide active-slide">
+                <img src="images/photo1.jpeg" alt="Our first major milestone">
+                <div class="slide-caption">
+                    <h3>The moments that defined us</h3>
+                    <p>Every single second spent with you is a favorite memory.</p>
+                </div>
+            </div>
+            <div class="main-slide">
+                <img src="images/photo2.jpeg" alt="A beautiful memory">
+                <div class="slide-caption">
+                    <h3>Asking the question once again</h3>
+                    <p>Where you are is where I always want to be.</p>
+                </div>
+            </div>
+            <div class="main-slide">
+                <img src="images/photo3.jpeg" alt="Another unforgettable day">
+                <div class="slide-caption">
+                    <h3>Side by side</h3>
+                    <p>Growing together, step by step, hand in hand.</p>
+                </div>
+            </div>
+            <div class="main-slide">
+                <img src="images/photo4.jpeg" alt="A special shared moment">
+                <div class="slide-caption">
+                    <h3>Every little thing</h3>
+                    <p>The way you smile makes everything brighter.</p>
+                </div>
+            </div>
+            <div class="main-slide">
+                <img src="images/photo5.jpeg" alt="A beautiful day together">
+                <div class="slide-caption">
+                    <h3>Unconditional Love</h3>
+                    <p>Blessed to have you by my side through it all.</p>
+                </div>
+            </div>
+            <div class="main-slide">
+                <img src="images/photo6.jpeg" alt="Looking toward the future">
+                <div class="slide-caption">
+                    <h3>To Forever</h3>
+                    <p>Cheers to one year down, and an entire lifetime to go.</p>
+                </div>
+            </div>
+
+            <button class="slide-btn prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="slide-btn next-btn" onclick="changeSlide(1)">&#10095;</button>
+
+            <div class="dot-container">
+                <span class="dot active-dot" onclick="setSlide(1)"></span>
+                <span class="dot" onclick="setSlide(2)"></span>
+                <span class="dot" onclick="setSlide(3)"></span>
+                <span class="dot" onclick="setSlide(4)"></span>
+                <span class="dot" onclick="setSlide(5)"></span>
+                <span class="dot" onclick="setSlide(6)"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="soundtrack" class="music-section">
+    <div class="section-container">
+        <p class="section-eyebrow">The Soundtrack of Us</p>
+        <h2 class="section-title">Tracks close to our heart.</h2>
+
+        <div class="music-card">
+            <div class="music-header">
+                <div class="album-art">🎵</div>
+                <div class="album-details">
+                    <h3>Our Anniversary Mix</h3>
+                    <p>Playlist · 2026</p>
+                </div>
+            </div>
+
+            <audio id="global-audio-player"></audio>
+
+            <div class="tracklist">
+                <div class="track-row" onclick="playSong(this)" data-src="songs/Tarrus Riley - Stay With You (lyrics).mp3">
+                    <span class="track-num">1</span>
+                    <div class="track-info">
+                        <span class="track-name">Stay With You</span>
+                        <span class="track-artist">Tarrus Riley</span>
+                    </div>
+                </div>
+                <div class="track-row" onclick="playSong(this)" data-src="songs/Kes - Cocoa Tea (Official Lyric Video).mp3">
+                    <span class="track-num">2</span>
+                    <div class="track-info">
+                        <span class="track-name">Cocoa Tea</span>
+                        <span class="track-artist">Kes</span>
+                    </div>
+                </div>
+                <div class="track-row" onclick="playSong(this)" data-src="songs/Wale feat. Miguel - Lotus Flower Bomb ｜ Lyrics.mp3">
+                    <span class="track-num">3</span>
+                    <div class="track-info">
+                        <span class="track-name">Lotus Flower Bomb</span>
+                        <span class="track-artist">Wale, Miguel</span>
+                    </div>
+                </div>
+                <div class="track-row" onclick="playSong(this)" data-src="songs/Gyptian   Beautiful Lady (Official Video).mp3">
+                    <span class="track-num">4</span>
+                    <div class="track-info">
+                        <span class="track-name">Beautiful Lady</span>
+                        <span class="track-artist">Gyptian</span>
+                    </div>
+                </div>
+                <div class="track-row" onclick="playSong(this)" data-src="songs/Alkaline - Things Mi Love [Official Music Video HD].mp3">
+                    <span class="track-num">5</span>
+                    <div class="track-info">
+                        <span class="track-name">Things Mi Love</span>
+                        <span class="track-artist">Alkaline</span>
+                    </div>
+                </div>
+                <div class="track-row" onclick="playSong(this)" data-src="songs/Ky-Mani Marley - Rule My Heart [Cure Pain Riddim] February 2016.mp3">
+                    <span class="track-num">6</span>
+                    <div class="track-info">
+                        <span class="track-name">Rule My Heart</span>
+                        <span class="track-artist">Ky-Mani Marley</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="verse" class="verse-section">
+    <div class="verse-wrapper">
+        <div class="premium-verse-card">
+            <div class="card-glow"></div>
+
+            <div class="verse-slide active-verse">
+                <p class="scripture-quote">
+                    "Many waters cannot quench love, neither can the floods drown it. If a man would give all the substance of his house for love, it would utterly be contemned."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">Song of Solomon 8:7</p>
+            </div>
+
+            <div class="verse-slide">
+                <p class="scripture-quote">
+                    "Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">1 Corinthians 13:4-5</p>
+            </div>
+
+            <div class="verse-slide">
+                <p class="scripture-quote">
+                    "Let us not love with words or speech but with actions and in truth."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">1 John 3:18</p>
+            </div>
+
+            <div class="verse-slide">
+                <p class="scripture-quote">
+                    "Be completely humble and gentle; be patient, bearing with one another in love."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">Ephesians 4:2</p>
+            </div>
+
+            <div class="verse-slide">
+                <p class="scripture-quote">
+                    "And over all these virtues put on love, which binds them all together in perfect unity."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">Colossians 3:14</p>
+            </div>
+
+            <div class="verse-slide">
+                <p class="scripture-quote">
+                    "There is no fear in love. But perfect love drives out fear, because fear has to do with punishment."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">1 John 4:18</p>
+            </div>
+
+            <div class="verse-slide">
+                <p class="scripture-quote">
+                    "Two are better than one, because they have a good return for their labor: If either of them falls down, one can help the other up."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">Ecclesiastes 4:9-10</p>
+            </div>
+
+            <div class="verse-slide">
+                <p class="scripture-quote">
+                    "I have found the one whom my soul loves."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">Song of Solomon 3:4</p>
+            </div>
+
+            <div class="verse-slide">
+                <p class="scripture-quote">
+                    "Let all that you do be done in love."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">1 Corinthians 16:14</p>
+            </div>
+
+            <div class="verse-slide">
+                <p class="scripture-quote">
+                    "We love because he first loved us."
+                </p>
+                <div class="divider"></div>
+                <p class="scripture-source">1 John 4:19</p>
+            </div>
+
+            <button class="verse-btn v-prev-btn" onclick="changeVerse(-1)">&#10094;</button>
+            <button class="verse-btn v-next-btn" onclick="changeVerse(1)">&#10095;</button>
+        </div>
+    </div>
+</section>
+
+<section id="timer-section" class="timer-section">
+    <div class="section-container">
+        <p class="section-eyebrow">The Metric of Us</p>
+        <h2 class="section-title">An ongoing legacy.</h2>
+
+        <div class="timer-dashboard">
+            <div class="metric-box">
+                <span id="metric-days" class="metric-num">00</span>
+                <span class="metric-label">Days</span>
+            </div>
+            <div class="metric-box">
+                <span id="metric-hours" class="metric-num">00</span>
+                <span class="metric-label">Hours</span>
+            </div>
+            <div class="metric-box">
+                <span id="metric-mins" class="metric-num">00</span>
+                <span class="metric-label">Minutes</span>
+            </div>
+            <div class="metric-box">
+                <span id="metric-secs" class="metric-num">00</span>
+                <span class="metric-label">Seconds</span>
+            </div>
+        </div>
+        <p class="timer-footer">Counting every moment since our journey officially began.</p>
+    </div>
+</section>
+
+<footer class="premium-footer">
+    <div class="footer-content">
+        <p>© 2026 Designed exclusively for you love. All rights reserved to our future.</p>
+        <p class="footer-signature">Designed with love.</p>
+    </div>
+</footer>
+
+<script>
+    // Global Declarations to ensure onclick attributes can access them anywhere
+    let currentSlideIndex = 1;
+    let currentVerseIndex = 1;
+    let slideTimer;
+
+    // 1. LIVE HIGH-PRECISION DATING METRICS
+    // Targets precisely: June 21st, 2025 at 1:00:00 PM (Month index 5 is June)
+    const relationshipStartTimestamp = new Date(2025, 5, 21, 13, 0, 0);
+
+    function streamTimeMetrics() {
+        const currentTime = new Date();
+        const timeDelta = currentTime - relationshipStartTimestamp;
+
+        const dEl = document.getElementById("metric-days");
+        const hEl = document.getElementById("metric-hours");
+        const mEl = document.getElementById("metric-mins");
+        const sEl = document.getElementById("metric-secs");
+
+        if (!dEl || !hEl || !mEl || !sEl) return;
+
+        if (timeDelta < 0) {
+            dEl.textContent = "00"; hEl.textContent = "00"; mEl.textContent = "00"; sEl.textContent = "00";
+            return;
+        }
+
+        const totalDays = Math.floor(timeDelta / (1000 * 60 * 60 * 24));
+        const trailingHours = Math.floor((timeDelta % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const trailingMins = Math.floor((timeDelta % (1000 * 60 * 60)) / (1000 * 60));
+        const trailingSecs = Math.floor((timeDelta % (1000 * 60)) / 1000);
+
+        dEl.textContent = String(totalDays).padStart(2, '0');
+        hEl.textContent = String(trailingHours).padStart(2, '0');
+        mEl.textContent = String(trailingMins).padStart(2, '0');
+        sEl.textContent = String(trailingSecs).padStart(2, '0');
+    }
+
+    // 2. AUDIO PLAYBACK CONTROLLER ENGINE
+    function playSong(element) {
+        const player = document.getElementById("global-audio-player");
+        const trackRows = document.getElementsByClassName("track-row");
+        if (!player) return;
+
+        const targetSrc = element.getAttribute("data-src");
+
+        // Clear highlight visual layouts across all track rows
+        for (let row of trackRows) {
+            row.classList.remove("playing");
+        }
+
+        // Toggle behavior if clicking the currently active track
+        if (player.src.includes(targetSrc) && !player.paused) {
+            player.pause();
+        } else {
+            player.src = targetSrc;
+            player.play().catch(error => {
+                console.log("Audio playback user gesture confirmed.", error);
+            });
+            element.classList.add("playing");
+        }
+    }
+
+    // 3. IMAGE SLIDESHOW LOGIC
+    function showSelectedSlide(index) {
+        const slides = document.getElementsByClassName("main-slide");
+        const dots = document.getElementsByClassName("dot");
+
+        if (slides.length === 0) return;
+
+        if (index > slides.length) { currentSlideIndex = 1; }
+        if (index < 1) { currentSlideIndex = slides.length; }
+
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("active-slide");
+        }
+        for (let i = 0; i < dots.length; i++) {
+            if (dots[i]) dots[i].classList.remove("active-dot");
+        }
+
+        slides[currentSlideIndex - 1].classList.add("active-slide");
+        if (dots[currentSlideIndex - 1]) dots[currentSlideIndex - 1].classList.add("active-dot");
+    }
+
+    function changeSlide(direction) {
+        showSelectedSlide(currentSlideIndex += direction);
+        resetSlideTimer();
+    }
+
+    function setSlide(index) {
+        showSelectedSlide(currentSlideIndex = index);
+        resetSlideTimer();
+    }
+
+    function resetSlideTimer() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(() => {
+            currentSlideIndex++;
+            showSelectedSlide(currentSlideIndex);
+        }, 5000);
+    }
+
+    // 4. BIBLE VERSE SLIDER LOGIC
+    function showSelectedVerse(index) {
+        const verses = document.getElementsByClassName("verse-slide");
+        if (verses.length === 0) return;
+
+        if (index > verses.length) { currentVerseIndex = 1; }
+        if (index < 1) { currentVerseIndex = verses.length; }
+
+        for (let i = 0; i < verses.length; i++) {
+            verses[i].classList.remove("active-verse");
+        }
+
+        verses[currentVerseIndex - 1].classList.add("active-verse");
+    }
+
+    function changeVerse(direction) {
+        showSelectedVerse(currentVerseIndex += direction);
+    }
+
+    // Run everything immediately upon script loading execution
+    setInterval(streamTimeMetrics, 1000);
+    streamTimeMetrics();
+    resetSlideTimer();
+</script>
+</body>
+</html>
